@@ -32,6 +32,7 @@ export class Board {
   private givens: Given[] = [];
   private dots: Dot[] = [];
   private lines: Line[] = [];
+  public puzzleIndex: number = -1;
 
   constructor(width: number, height: number) {
     this._width = width;
@@ -45,6 +46,25 @@ export class Board {
 
     this.constrainAll(this.betweenMinMax);
     this.addRowColConstraints();
+  }
+
+  public addStandardRegion(regionWidth: number, regionHeight: number) {
+    const numRegionsW = this._width / regionWidth;
+    const numRegionsH = this._height / regionHeight;
+    for (let regRow = 0; regRow < numRegionsH; regRow++) {
+      for (let regCol = 0; regCol < numRegionsW; regCol++) {
+        const startIndex =
+          regRow * (regionHeight * this._width) + regCol * regionWidth;
+        const region: number[] = [];
+        for (let row = 0; row < regionHeight; row++) {
+          for (let col = 0; col < regionWidth; col++) {
+            region.push(startIndex + row * this._width + col);
+          }
+        }
+        // console.log(region);
+        this.addRegion(region);
+      }
+    }
   }
 
   public addRegion(indices: number[]) {
