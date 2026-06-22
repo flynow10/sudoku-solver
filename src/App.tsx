@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
-import { Board } from "./lib/Board";
+import { Board } from "./lib/board";
 import { drawBoard } from "./lib/draw";
-import Logic from "logic-solver";
-import { Lext } from "./lib/logic-extensions";
 
 const CanvasWidth = Math.floor(
   Math.min(window.innerHeight, window.innerWidth) - 150,
@@ -136,14 +134,16 @@ export default function App() {
   /**
    * @param deltaTime Time since the last frame in ms
    */
-  const onLoop = useCallback((deltaTime: number) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const onLoop = useCallback((_deltaTime: number) => {
     // Do something here
   }, []);
 
   /**
    * @param deltaTime Time since the last frame in ms
    */
-  const draw = useCallback((deltaTime: number) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const draw = useCallback((_deltaTime: number) => {
     if (canvasRef.current === null) return;
     const ctx = canvasRef.current.getContext("2d")!;
     ctx.clearRect(0, 0, CanvasWidth, CanvasHeight);

@@ -1,4 +1,4 @@
-import { Board } from "./Board";
+import { Board } from "./board";
 
 export function drawBoard(ctx: CanvasRenderingContext2D, board: Board) {
   const width = board.getWidth();
